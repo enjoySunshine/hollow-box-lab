@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空心盒子壁厚对照台</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="page-head">
+    <h1>空心盒子壁厚对照台</h1>
+    <p class="sub">
+      直边盒 20×10×4、正方体 10、圆角盒（半径 1，4 段）。所有模型中心在原点，
+      拖动旋转只转视角，不移动模型，外面范围保持不变。
+    </p>
+    <div class="finding">
+      <b>关键结论：</b>「内圆角半径保持 1 + 体积 280.9999999999999」与「整面等厚 0.5」在几何上不能同时成立。
+      右上圆角面板给出三种构造，按 26 个外面逐面标注卡尺法向厚度；只有第 ③ 种（等距内偏实体）直边和圆角是同一个 0.5。
+    </div>
+  </header>
+
+  <section class="reference">
+    <h2>页角对照：三只实心盒保持原体积与面数（未被空心化）</h2>
+    <div id="reference-strip" class="reference-strip"></div>
+  </section>
+
+  <main class="grid">
+    <section class="panel" id="panel-tl">
+      <h2>左上 · 直边空心盒 20×10×4，壁厚 1</h2>
+      <div class="view" id="view-tl"></div>
+      <div class="controls">
+        <button data-action="opacity" data-on="0">半透明看内壁</button>
+        <button data-action="bounds" data-on="1">隐藏外面范围框</button>
+      </div>
+      <div class="meta" id="meta-tl"></div>
+    </section>
+
+    <section class="panel" id="panel-tr">
+      <h2>右上 · 圆角空心盒 20×10×4，圆角半径 1 / 4 段</h2>
+      <div class="tabs" id="tr-tabs">
+        <button data-variant="fixed">① 打样构造：内圆角半径仍 1（体积 281）</button>
+        <button data-variant="primitive">② 圆角原语半径 0.5（体积 239.17）</button>
+        <button data-variant="uniform">③ 真·整面等厚 0.5（体积 253.36）</button>
+      </div>
+      <div class="view" id="view-tr"></div>
+      <div class="controls">
+        <button data-action="opacity" data-on="0">半透明看内壁</button>
+        <button data-action="bounds" data-on="1">隐藏外面范围框</button>
+      </div>
+      <div class="meta" id="meta-tr"></div>
+    </section>
+
+    <section class="panel" id="panel-bl">
+      <h2>左下 · 空心正方体 边长 10，壁厚 1</h2>
+      <div class="view" id="view-bl"></div>
+      <div class="controls">
+        <button data-action="opacity" data-on="0">半透明看内壁</button>
+        <button data-action="bounds" data-on="1">隐藏外面范围框</button>
+      </div>
+      <div class="meta" id="meta-bl"></div>
+    </section>
+
+    <section class="panel" id="panel-br">
+      <h2>右下 · 实心圆角盒 20×10×4，半径 1 / 4 段</h2>
+      <div class="view" id="view-br"></div>
+      <div class="controls">
+        <button data-action="opacity" data-on="0">半透明</button>
+        <button data-action="bounds" data-on="1">隐藏外面范围框</button>
+      </div>
+      <div class="meta" id="meta-br"></div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    体积测量取自仓库建模库 <code>measureVolume</code>（多边形有符号四面体求和）；
+    三角面复算使用同一公式在浏览器内独立重算。壁厚 = 每个外面到最近平行内面的法向距离，即卡尺读数。
+  </footer>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/hollow-lab.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
